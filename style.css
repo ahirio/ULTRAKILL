@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: white;
+  font-family: 'Share Tech Mono', monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+
+.background-img {
+  position: fixed;
+  inset: 0;
+  background: url("img/img\ fundo.jpg") center/cover no-repeat;
+  filter: brightness(0.4);
+  z-index: 0;
+}
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(white 1px, transparent 1px),
+    linear-gradient(90deg, white 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.05;
+  z-index: 1;
+  animation: moveGrid 12s linear infinite;
+}
+
+@keyframes moveGrid {
+  from { background-position: 0 0; }
+  to { background-position: 40px 40px; }
+}
+
+/* 🔹 Menu lateral fixo */
+nav {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  z-index: 3;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  margin-bottom: 6px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  border: 1px solid white;
+  padding: 5px 10px;
+  display: inline-block;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  background-color: white;
+  color: black;
+}
+
+
+.container {
+  position: relative;
+  z-index: 2;
+  border: 2px solid white;
+  padding: 30px;
+  width: 600px;
+  text-align: left;
+  background-color: rgba(0,0,0,0.75);
+  border-radius: 6px;
+  overflow-y: auto;
+  max-height: 80vh;
+}
+
+h1 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.2rem;
+}
+
+.subtitle {
+  text-align: center;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+/* 🔹 Notícias */
+.noticia {
+  border-bottom: 1px solid #555;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.noticia:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.noticia h2 {
+  font-size: 1.1rem;
+  margin: 0 0 5px;
+}
+
+.noticia p {
+  font-size: 0.9rem;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* 🔹 Detalhe da notícia */
+#noticia-detalhe {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+#noticia-detalhe.active {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}
+
+#voltar {
+  border: 1px solid white;
+  background: black;
+  color: white;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#voltar:hover {
+  background: white;
+  color: black;
+}
+
+footer {
+  position: absolute;
+  bottom: 5px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  z-index: 2;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* 🎵 Controles de música */
+.music-controls {
+  position: fixed;
+  bottom: 5px;
+  right: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 4;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 5px 5px;
+  border: 1px solid white;
+  border-radius: 6px;
+  backdrop-filter: blur(2px);
+}
+
+.music-controls button {
+  border: 1px solid rgb(172, 171, 171);
+  background: black;
+  color: rgb(139, 139, 139);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 5px 8px;
+  transition: 0.2s;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.music-controls button:hover {
+  background-color: white;
+  color: black;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 2px solid white;
+  color: white;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+thead {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+th, td {
+  border: 1px solid white;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+th {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transition: background 0.3s;
+}   

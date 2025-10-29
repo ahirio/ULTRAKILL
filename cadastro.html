@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRAKILL - Cadastro</title>
+<link href="style.css" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    color: white;
+    font-family: 'Share Tech Mono', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+
+  .background-img {
+    position: fixed;
+    inset: 0;
+    background: url("img/img\ fundo.jpg") center/cover no-repeat;
+    filter: brightness(0.4);
+    z-index: 0;
+  }
+
+  
+  .background-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(white 3px, transparent 1px),
+      linear-gradient(90deg, white 3px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.05;
+    z-index: 1;
+  }
+
+  
+  nav {
+    position: fixed;
+    top: 15px;
+    left: 20px;
+    z-index: 3;
+  }
+
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav li {
+    margin-bottom: 6px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    border: 1px solid white;
+    padding: 5px 10px;
+    display: inline-block;
+    transition: 0.2s;
+  }
+
+  nav a:hover {
+    background-color: white;
+    color: black;
+  }
+
+ 
+  .container {
+    position: relative;
+    z-index: 2;
+    border: 2px solid white;
+    padding: 30px;
+    width: 320px;
+    text-align: center;
+    background-color: rgba(0,0,0,0.75);
+    border-radius: 6px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+
+  label {
+    display: block;
+    text-align: left;
+    margin: 10px 0 4px;
+  }
+
+  input {
+    width: 100%;
+    padding: 8px;
+    background-color: black;
+    color: white;
+    border: 1px solid white;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+
+  input:focus {
+    outline: none;
+    background-color: #111;
+  }
+
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px;
+    border: 2px solid white;
+    background: black;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    background-color: white;
+    color: black;
+  }
+
+  footer {
+    position: absolute;
+    bottom: 10px;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+
+
+<div class="background-img"></div>
+<div class="background-grid"></div>
+
+
+<nav> 
+  <ul>
+    <li><a href="cadastro.html">Cadastro</a></li>
+    <li><a href="index.html">Início</a></li>
+  </ul>
+</nav>
+
+
+<main>
+  <section class="container">
+    <h1>Cadastro</h1>
+    <form id="form-cadastro">
+    <form id="form-cadastro" aria-label="Formulário de cadastro de usuário">
+  <fieldset>
+    <legend>Informações do Usuário</legend>
+
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" name="nome" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="idade">Idade</label>
+    <input type="number" id="idade" name="idade" min="18" max="110">
+
+    <button type="submit">Cadastrar</button>
+  </fieldset>
+</form>
+ </form>
+  </section>
+</main>
+
+<footer>© 2025 - Inspirado em ULTRAKILL. Feito por Anthoni.</footer>
+
+<script>
+   const form = document.getElementById('form-cadastro');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nome = form.nome.value;
+
+    alert(`Usuário ${nome} cadastrado com sucesso!`);
+
+   
+    window.location.href = "index.html"; 
+    
+  });
+</script>
+
+</body>
+</html>
